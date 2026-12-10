@@ -1,0 +1,31 @@
+warmup ok
+code: 512 tok / 2.6s = 196.9 tok/s
+prose: 328 tok / 3.5s = 93.6 tok/s
+json: 219 tok / 1.0s = 211.4 tok/s
+{
+ "model": "Qwen4-35B-A3B-Ciru-MASTERCLASS",
+ "results": [
+  {
+   "task": "code",
+   "tokens": 512,
+   "seconds": 2.6,
+   "tok_s": 196.9,
+   "finish": "length"
+  },
+  {
+   "task": "prose",
+   "tokens": 328,
+   "seconds": 3.51,
+   "tok_s": 93.6,
+   "finish": "stop"
+  },
+  {
+   "task": "json",
+   "tokens": 219,
+   "seconds": 1.04,
+   "tok_s": 211.4,
+   "finish": "stop"
+  }
+ ],
+ "pooled_tok_s": 148.1
+}

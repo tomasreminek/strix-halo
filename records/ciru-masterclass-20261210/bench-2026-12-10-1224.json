@@ -1,0 +1,30 @@
+code: 256 tok / 33.7s = 7.6 tok/s
+prose: 256 tok / 2.8s = 90.8 tok/s
+json: 219 tok / 1.1s = 203.8 tok/s
+{
+ "model": "Qwen4-35B-A3B-Ciru-MASTERCLASS",
+ "results": [
+  {
+   "task": "code",
+   "tokens": 256,
+   "seconds": 33.72,
+   "tok_s": 7.6,
+   "finish": "length"
+  },
+  {
+   "task": "prose",
+   "tokens": 256,
+   "seconds": 2.82,
+   "tok_s": 90.8,
+   "finish": "length"
+  },
+  {
+   "task": "json",
+   "tokens": 219,
+   "seconds": 1.07,
+   "tok_s": 203.8,
+   "finish": "stop"
+  }
+ ],
+ "pooled_tok_s": 19.4
+}
