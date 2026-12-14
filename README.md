@@ -27,7 +27,11 @@ Four things that silently invalidate a measurement on this box:
 
 ## 2. Top configurations
 
-Two models are worth running here. Everything else is in the test table below, most of it as a negative result that stops you repeating it.
+### Qwen4-35B-A3B Ciru MASTERCLASS v6.1 — completed answers on Loom DFlash2
+
+**14 Dec 2026** · **197.78** code · **93.07** prose · **212.20** JSON tok/s. These are warm single-client medians including HTTP and prefill. All nine answers finished with thinking off and a 4,096-token cap. With the default template and 512 tokens, six of nine answers were empty. The long-context checks passed, but one of three shared-prefix probes missed. [Full report](docs/qwen4-ciru-masterclass-loom-20261214.md) · [Evidence](records/ciru-masterclass-20261214/)
+
+The other configurations below cover serving and larger models. The [test index](docs/llm-test-index.md) also records failed experiments.
 
 ### Qwen 3.8 Flash-Next — best measured
 
@@ -98,6 +102,7 @@ Exact configuration:
 
 | Date tested | Model / tested configuration | Measured result or gate | Outcome and full test |
 |---|---|---|---|
+| 2026-12-14 | Qwen4-35B-A3B Ciru MASTERCLASS v6.1 · Loom `0.3.0+ciru.1` · DFlash2 | **197.78** code · **93.07** prose · **212.20** JSON tok/s | 9/9 finished with thinking off at 4,096. [Full report](docs/qwen4-ciru-masterclass-loom-20261214.md) · [Evidence](records/ciru-masterclass-20261214/) |
 | **2026-11-04** | **Talus `0.1.3` + Strata `0.1.56` vision front-end · Qwen3.8 Flash-Next Unsloth UD-IQ4_XS · MTP head · `gfx1151` · 131,072 ctx · KV int8 · `--batch 2`** | Depth sweep: **2k 1058 prefill / 49.8 decode · 8k 1346 / 56.4 · 32k 1385 / 48.3 · 66k 1350 / 61.5 · 126.6k 1271 / 42.9** (full window: 99.62 s prefill, 171 ms warm TTFT). Bare Talus without MTP: 1049–1400 prefill, 37.3–40.0 decode. **Vision OCR on a real cadastral scan: 1066 → 571 prompt/completion tokens in 10.8 s** (thinking off) | **Top configuration on this box — wins prefill *and* decode**, and serves vision in the same process, so chat and worker slots share one engine. MTP adds +13 % to +42 % decode over bare Talus. The 128k point needs the coding worker stopped: a run with it active reported 1.45 tok/s (GPU contention, not the engine). [Production recipe](docs/talus-vision-production-20261104.md) · [128k record](docs/talus-128k-context-20261104.md) · [A/B and MTP report](docs/talus-v013-vs-strata-20261104.md) · [records](records/talus-vision-20261104/) |
 | **2026-11-01** | **Gufo `feat/ds41` · DeepSeek V4.1 Flash 1017 IQ1_M + Maya-S Q6_K Engram** · `gfx1151`, ROCm 7.14.1, experts streamed, own systemd scope | Depth sweep, 2 rep: **32k 1264/1268 prefill, 23.53/23.55 decode · 64k 1198/1216, 23.34/23.39 · 128k 1142/1127, 22.85/22.75**. Serving `-j 2`: **24.10 tok/s @c=1**, **18.88/request @c=2 = 26.16 aggregate (+36 %)**, prefix-cache TTFT 1.3 ms vs 946 ms. Prompt lookup **20.16 → 66.32 tok/s (3.3×)** | **First usable DeepSeek V4.1 speed on this box**; load 6.46 s, 112.00 GiB backbone + 150.21 GiB Engram. QA gate **2/3** (Czech fixture failed). Resident needs 114.00 vs 102.21 GiB available — unreachable. Research runtime, **not comparable with the `ds4` Q2 rows**. [Report](docs/gufo-deepseek-v41-iq1m-20261101.md) · [logs](records/benchmarks/gufo-iq1m-20261101/) |
 | **2026-10-23/24** | **Project Maya v1.1.26 · Maya-S (IQ2 `339.5 GB`, `ntfs3`) / Maya-XS (`258 GB`, `ntfs-3g`)** · `build-hip/maya-ds4`, ROCm 7.14.1 `gfx1151`, `--mmap-experts on --vram-experts 0.5 --max-context 131072 --tp 1`, DSpark drafter | Maya-S prefill **307.1 / 408.8 / 516.4 / 495.8 tok/s**, decode **9.11 / 11.76 / 12.74 / 15.31 tok/s** at **8,037 / 15,524 / 63,526 / 120,867** filled tokens. Maya-XS decode **11.3 / 13.1 / 15.2 / 17.0 tok/s**, prefill **196 / 222 tok/s** at 64k/120k (8k/15.5k withdrawn — warm KV reuse) | **Both packs passed 120k** on the 131,072 slot. Peak cgroup **56.73 GiB (S) / 44.93 GiB (XS)**, GTT 63.67 / 63.82 GiB, `MemAvailable` floor 46.4 / 46.1 GiB, **no freeze / OOM / failed request**. XS decodes ~11 % faster, S prefills 2.2–2.6× faster — split result, neither beats Strata's 36–49 tok/s. XS pack deleted 2026-10-24. [Report](docs/maya-v1126-20261024.md) · [Frozen logs](records/benchmarks/maya-20261024/) |
@@ -136,6 +141,8 @@ These methods are **not interchangeable**: `llama-bench` pp/tg, server output de
 ## 4. All docs (dated)
 
 Newest first. Every report states its own method, quantization and what it does **not** prove.
+
+- **2026-12-14** · [Qwen4-35B-A3B Ciru MASTERCLASS v6.1 on Loom](docs/qwen4-ciru-masterclass-loom-20261214.md) — completed answers, output budgets, long contexts and prefix reuse.
 
 - **2026-11-01** — [Gufo + DeepSeek V4.1 Flash 1017 IQ1_M](docs/gufo-deepseek-v41-iq1m-20261101.md) — full replication package: build, SHA256 fetch, Engram drop-in, depth sweep, two slots, negative results.
 - **2026-11-01** — [Model comparison table](docs/model-comparison.md) — living master table across every runtime tested here.

@@ -1,6 +1,12 @@
 # Model comparison table · Strix Halo (measured)
 
-> Current live Halogen service: **131,072-token single slot** (`HALOGEN_CTX` and KV pool), with Ornith on a separate chat endpoint. Earlier 32k/64k worker studies are historical configurations. C&C conversion remains paused; an enabled worker service is not an active coding loop. [64k worker history](halogen-worker-64k.md) · [coexistence correction](ornith-halogen-coexistence-correction.md).
+## 14 Dec 2026 · [Qwen4-35B-A3B Ciru MASTERCLASS v6.1](qwen4-ciru-masterclass-loom-20261214.md)
+
+**197.78** code · **93.07** prose · **212.20** JSON tok/s on Loom `0.3.0+ciru.1`, DFlash2. Median of three warm HTTP requests per task, not isolated decode. All nine finished with thinking off and a 4,096-token cap. With default settings and 512 tokens, code and prose produced no visible answers. Do not rank these rates against decoder-only figures.
+
+## Historical comparisons
+
+> Halogen service at the time of those tests: **131,072-token single slot** (`HALOGEN_CTX` and KV pool), with Ornith on a separate chat endpoint. Earlier 32k/64k worker studies are historical configurations. C&C conversion remains paused; an enabled worker service is not an active coding loop. [64k worker history](halogen-worker-64k.md) · [coexistence correction](ornith-halogen-coexistence-correction.md).
 
 
 > **Correction:** the earlier coexistence failure was caused by systemd `Conflicts=ornith.service`, not demonstrated OOM. Both uncensored services passed a fresh concurrent ~62k Halogen cold prompt and Ornith short response. This is bounded evidence, not a reboot or multi-day soak. [Historical correction](ornith-halogen-coexistence-correction.md).

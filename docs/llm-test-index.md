@@ -4,7 +4,7 @@ Measured results, acceptance gates, and negative experiments. Start with the [ma
 
 ## Current pair and Flash-Next
 
-- **[Qwen4-35B-A3B Ciru MASTERCLASS on Loom 0.3.0 DFlash2, 10 Dec](qwen4-ciru-masterclass-loom-20261210.md)**: fastest decode measured on this box — **json 211.4 / code 196.9 tok/s warm single-stream** (+31–41 % over Talus on structured output), prose 93.6 (−15 %, DFlash2 acceptance collapses). Author's 185 tok/s claim reproduced and exceeded. Role: worker/code engine, not chat replacement. First request after start decodes at ~7 tok/s (kernel + drafter warm-up) — always warm before timing. [Raw records](../records/ciru-masterclass-20261210/).
+- **[Qwen4-35B-A3B Ciru MASTERCLASS v6.1 · Loom DFlash2, 14 Dec](qwen4-ciru-masterclass-loom-20261214.md)**: **197.78** code · **93.07** prose · **212.20** JSON tok/s. Thinking off, 4,096 cap, 9/9 finished; 4/4 exact long-context probes, 2/3 exact shared-prefix probes. [Records](../records/ciru-masterclass-20261214/).
 - **[Talus 0.1.3 + Strata vision front-end, 4 Nov](talus-vision-production-20261104.md)**: the configuration actually serving — abliterated `qwen3.8-flash-next-unsloth-ud-iq4_xs`, MTP head, 131,072 ctx, two slots (chat + worker), OCR in the same process. **1058–1385 tok/s prefill, 48.3–61.5 tok/s decode** from 2k to 66k, and at full window **1 270.8 tok/s prefill / 42.86 decode at 126 600 tokens** ([128k record](talus-128k-context-20261104.md)). [A/B against Strata with identical weights](talus-v013-vs-strata-20261104.md) (1.76–1.91× prefill) and [raw records](../records/talus-vision-20261104/).
 - [Strata HIP / Orca IQ3_XXS,4 Oct](strata-strix-halo.md): actual inference, correct arithmetic/Czech and 64-token canary; slow in this tested configuration, no64k/128k gate.
 
