@@ -2,6 +2,10 @@
 
 Measured results, acceptance gates, and negative experiments. Start with the [master comparison](model-comparison.md) for numbers and the [live page](../strix-halo.html) for the reader-facing dashboard. **Historical recipes are not current service state.** Do not equate `llama-bench`, server decode, request wall time, and Hermes task outcomes.
 
+## [Project Maya 1.2.19 → 1.2.21 · DeepSeek V4.1 Flash 1214 Maya-XS](maya-1214-20261217.md)
+
+Mean prefill rose from 544.1 to 616.7 tok/s (+13.3%) on three uncached 11.1k prompts. Decode ranges overlap (21.2–25.6 vs 23.1–25.4 tok/s).
+
 ## Current pair and Flash-Next
 
 - **[Qwen4-35B-A3B Ciru MASTERCLASS v6.1 · Loom DFlash2, 14 Dec](qwen4-ciru-masterclass-loom-20261214.md)**: **197.78** code · **93.07** prose · **212.20** JSON tok/s. Thinking off, 4,096 cap, 9/9 finished; 4/4 exact long-context probes, 2/3 exact shared-prefix probes. [Records](../records/ciru-masterclass-20261214/).

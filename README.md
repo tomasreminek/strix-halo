@@ -7,6 +7,8 @@ DGX Spark CUDA numbers and "128 GB recipe" claims are **not** copied in as resul
 Where things live: **[`docs/`](docs/)** full reports · **[`records/`](records/)** frozen CSVs, logs and raw evidence ·
 **[`recipes/`](recipes/)** scripts and patches that reproduce a run · **[`strix-halo.html`](strix-halo.html)** dashboard.
 
+**17 Dec 2026 · [Project Maya 1.2.19 → 1.2.21 · DeepSeek V4.1 Flash 1214 Maya-XS](docs/maya-1214-20261217.md)** — Mean prefill rose from 544.1 to 616.7 tok/s (+13.3%) on three uncached 11.1k prompts. Decode ranges overlap (21.2–25.6 vs 23.1–25.4 tok/s).
+
 ## 1. Hardware
 
 | | |
