@@ -1,0 +1,170 @@
+[
+  {
+    "target": 8192,
+    "rep": 0,
+    "wall_s": 29.275,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 8205,
+      "prompt_ms": 18440.8,
+      "prompt_per_token_ms": 2.248,
+      "prompt_per_second": 444.9,
+      "predicted_n": 256,
+      "predicted_ms": 10823.0,
+      "predicted_per_token_ms": 42.277,
+      "predicted_per_second": 23.7,
+      "draft_n": 169,
+      "draft_n_accepted": 128
+    },
+    "usage": {
+      "prompt_tokens": 8205,
+      "completion_tokens": 256,
+      "total_tokens": 8461,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 557
+  },
+  {
+    "target": 16384,
+    "rep": 0,
+    "wall_s": 35.729,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 16357,
+      "prompt_ms": 25738.9,
+      "prompt_per_token_ms": 1.574,
+      "prompt_per_second": 635.5,
+      "predicted_n": 256,
+      "predicted_ms": 9971.6,
+      "predicted_per_token_ms": 38.952,
+      "predicted_per_second": 25.7,
+      "draft_n": 164,
+      "draft_n_accepted": 134
+    },
+    "usage": {
+      "prompt_tokens": 16357,
+      "completion_tokens": 256,
+      "total_tokens": 16613,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 530
+  },
+  {
+    "target": 32768,
+    "rep": 0,
+    "wall_s": 60.888,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 32658,
+      "prompt_ms": 50099.9,
+      "prompt_per_token_ms": 1.534,
+      "prompt_per_second": 651.9,
+      "predicted_n": 256,
+      "predicted_ms": 10763.2,
+      "predicted_per_token_ms": 42.044,
+      "predicted_per_second": 23.8,
+      "draft_n": 162,
+      "draft_n_accepted": 114
+    },
+    "usage": {
+      "prompt_tokens": 32658,
+      "completion_tokens": 256,
+      "total_tokens": 32914,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 636
+  },
+  {
+    "target": 65536,
+    "rep": 0,
+    "wall_s": 109.687,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 65263,
+      "prompt_ms": 99362.5,
+      "prompt_per_token_ms": 1.522,
+      "prompt_per_second": 656.8,
+      "predicted_n": 256,
+      "predicted_ms": 10278.2,
+      "predicted_per_token_ms": 40.149,
+      "predicted_per_second": 24.9,
+      "draft_n": 173,
+      "draft_n_accepted": 124
+    },
+    "usage": {
+      "prompt_tokens": 65263,
+      "completion_tokens": 256,
+      "total_tokens": 65519,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 623
+  },
+  {
+    "target": 131072,
+    "rep": 0,
+    "wall_s": 208.629,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 130472,
+      "prompt_ms": 197764.9,
+      "prompt_per_token_ms": 1.516,
+      "prompt_per_second": 659.7,
+      "predicted_n": 256,
+      "predicted_ms": 10775.3,
+      "predicted_per_token_ms": 42.091,
+      "predicted_per_second": 23.8,
+      "draft_n": 153,
+      "draft_n_accepted": 114
+    },
+    "usage": {
+      "prompt_tokens": 130472,
+      "completion_tokens": 256,
+      "total_tokens": 130728,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 541
+  },
+  {
+    "target": 8192,
+    "rep": 1,
+    "wall_s": 24.694,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 8207,
+      "prompt_ms": 15547.9,
+      "prompt_per_token_ms": 1.894,
+      "prompt_per_second": 527.9,
+      "predicted_n": 256,
+      "predicted_ms": 9131.1,
+      "predicted_per_token_ms": 35.668,
+      "predicted_per_second": 28.0,
+      "draft_n": 159,
+      "draft_n_accepted": 138
+    },
+    "usage": {
+      "prompt_tokens": 8207,
+      "completion_tokens": 256,
+      "total_tokens": 8463,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 584
+  }
+]

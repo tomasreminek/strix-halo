@@ -1,0 +1,46 @@
+{
+  "variant": "vram088",
+  "args": [
+    "--pack",
+    "/mnt/data/AI-Models/DeepSeek-V4.1-Flash-1214-Maya-GGUF/Maya-XS/maya-ds4",
+    "--max-context",
+    "131072",
+    "--tp",
+    "1",
+    "--threads",
+    "on",
+    "--reserve-mib",
+    "1024",
+    "--ablate",
+    "/home/tomasreminek/Projekty/Maya-data/models/refusal-directions/DeepSeek-V4.1-Flash-1214-refusal-direction.gguf",
+    "--ablate-default",
+    "off",
+    "--dspark",
+    "on",
+    "--mmap-experts",
+    "on",
+    "--vram-experts",
+    "0.88"
+  ],
+  "variant_pairs": {
+    "--vram-experts": "0.88"
+  },
+  "probes": [
+    {
+      "target": 8192,
+      "prompt_n": 8206,
+      "cache_n": 0,
+      "prefill": 472.4,
+      "decode": 25.1,
+      "wall": 22.5
+    },
+    {
+      "target": 32768,
+      "prompt_n": 32659,
+      "cache_n": 0,
+      "prefill": 756.3,
+      "decode": 25.5,
+      "wall": 48.2
+    }
+  ]
+}

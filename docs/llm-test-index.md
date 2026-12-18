@@ -2,6 +2,10 @@
 
 Measured results, acceptance gates, and negative experiments. Start with the [master comparison](model-comparison.md) for numbers and the [live page](../strix-halo.html) for the reader-facing dashboard. **Historical recipes are not current service state.** Do not equate `llama-bench`, server decode, request wall time, and Hermes task outcomes.
 
+## [Project Maya 1.2.27 · DeepSeek V4.1 Flash 1214 and Mistral 5 Nano](maya-1227-1214-mistral5-20261218.md)
+
+DeepSeek 1214: baseline (`--vram-experts 0.8`) 444.9 → 659.7 tok/s prefill and 23.7–25.7 decode across 8.2k–130.5k; tuned (`0.95`, `DS4_YOCO_CONE=1`, `MAYA_DS4_PROMPT_SKIP=2`) 690.7 / 692.3 / 794.1 / 741.1 tok/s at 8.2k / 32.7k / 65.3k / 130.5k, decode 24–27, one repeat 371 under load average 13. Mistral 5 Nano Maya-L on `maya-nemochonk` (52.7 GiB, 12 s load): decode 24.2–27.5, prefill 166.9–193.4. [Records](../records/maya-1227-20261218/).
+
 ## [Project Maya 1.2.19 → 1.2.21 · DeepSeek V4.1 Flash 1214 Maya-XS](maya-1214-20261217.md)
 
 Mean prefill rose from 544.1 to 616.7 tok/s (+13.3%) on three uncached 11.1k prompts. Decode ranges overlap (21.2–25.6 vs 23.1–25.4 tok/s).

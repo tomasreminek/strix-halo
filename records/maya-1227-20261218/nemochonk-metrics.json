@@ -1,0 +1,2 @@
+live idle
+totals {"since": 1797602404.8936296, "requests": 6, "prompt_tokens": 55744, "reused": 48, "output_tokens": 912, "prompt_ms": 323413.5, "decode_ms": 34854.399999999994, "peak_decode": {"tok_s": 30.2, "tokens": 32, "time": 1797602825.7915146}, "drafts_accepted": 365, "drafts_offered": 461, "dspark_accepted": 288, "dspark_offered": 346, "lookup_accepted": 77, "lookup_offered": 115, "lookup_rounds": 27}

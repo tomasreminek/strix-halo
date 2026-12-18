@@ -1,0 +1,86 @@
+[
+  {
+    "target": 2048,
+    "rep": 0,
+    "wall_s": 21.489,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 2189,
+      "prompt_ms": 11318.9,
+      "prompt_per_token_ms": 5.171,
+      "prompt_per_second": 193.4,
+      "predicted_n": 256,
+      "predicted_ms": 10091.9,
+      "predicted_per_token_ms": 39.421,
+      "predicted_per_second": 25.4,
+      "draft_n": 127,
+      "draft_n_accepted": 100
+    },
+    "usage": {
+      "prompt_tokens": 2189,
+      "completion_tokens": 256,
+      "total_tokens": 2445,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 508
+  },
+  {
+    "target": 8192,
+    "rep": 0,
+    "wall_s": 56.797,
+    "timings": {
+      "cache_n": 13,
+      "prompt_n": 8543,
+      "prompt_ms": 47402.3,
+      "prompt_per_token_ms": 5.549,
+      "prompt_per_second": 180.2,
+      "predicted_n": 256,
+      "predicted_ms": 9314.1,
+      "predicted_per_token_ms": 36.383,
+      "predicted_per_second": 27.5,
+      "draft_n": 150,
+      "draft_n_accepted": 118
+    },
+    "usage": {
+      "prompt_tokens": 8556,
+      "completion_tokens": 256,
+      "total_tokens": 8812,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 520
+  },
+  {
+    "target": 32768,
+    "rep": 0,
+    "wall_s": 216.526,
+    "timings": {
+      "cache_n": 13,
+      "prompt_n": 34174,
+      "prompt_ms": 204779.1,
+      "prompt_per_token_ms": 5.992,
+      "prompt_per_second": 166.9,
+      "predicted_n": 256,
+      "predicted_ms": 10631.0,
+      "predicted_per_token_ms": 41.366,
+      "predicted_per_second": 24.2,
+      "draft_n": 120,
+      "draft_n_accepted": 92
+    },
+    "usage": {
+      "prompt_tokens": 34187,
+      "completion_tokens": 256,
+      "total_tokens": 34443,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 666
+  }
+]

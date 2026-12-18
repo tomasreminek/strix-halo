@@ -1,0 +1,170 @@
+[
+  {
+    "target": 8192,
+    "rep": 0,
+    "wall_s": 21.596,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 8205,
+      "prompt_ms": 11878.8,
+      "prompt_per_token_ms": 1.448,
+      "prompt_per_second": 690.7,
+      "predicted_n": 256,
+      "predicted_ms": 9702.5,
+      "predicted_per_token_ms": 37.9,
+      "predicted_per_second": 26.4,
+      "draft_n": 154,
+      "draft_n_accepted": 129
+    },
+    "usage": {
+      "prompt_tokens": 8205,
+      "completion_tokens": 256,
+      "total_tokens": 8461,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 587
+  },
+  {
+    "target": 16384,
+    "rep": 0,
+    "wall_s": 43.325,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 16357,
+      "prompt_ms": 26284.2,
+      "prompt_per_token_ms": 1.607,
+      "prompt_per_second": 622.3,
+      "predicted_n": 256,
+      "predicted_ms": 17027.0,
+      "predicted_per_token_ms": 66.512,
+      "predicted_per_second": 15.0,
+      "draft_n": 132,
+      "draft_n_accepted": 105
+    },
+    "usage": {
+      "prompt_tokens": 16357,
+      "completion_tokens": 256,
+      "total_tokens": 16613,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 594
+  },
+  {
+    "target": 32768,
+    "rep": 0,
+    "wall_s": 57.278,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 32658,
+      "prompt_ms": 47173.3,
+      "prompt_per_token_ms": 1.444,
+      "prompt_per_second": 692.3,
+      "predicted_n": 256,
+      "predicted_ms": 10071.9,
+      "predicted_per_token_ms": 39.343,
+      "predicted_per_second": 25.4,
+      "draft_n": 160,
+      "draft_n_accepted": 122
+    },
+    "usage": {
+      "prompt_tokens": 32658,
+      "completion_tokens": 256,
+      "total_tokens": 32914,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 599
+  },
+  {
+    "target": 65536,
+    "rep": 0,
+    "wall_s": 92.18,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 65263,
+      "prompt_ms": 82187.7,
+      "prompt_per_token_ms": 1.259,
+      "prompt_per_second": 794.1,
+      "predicted_n": 256,
+      "predicted_ms": 9945.6,
+      "predicted_per_token_ms": 38.85,
+      "predicted_per_second": 25.7,
+      "draft_n": 164,
+      "draft_n_accepted": 125
+    },
+    "usage": {
+      "prompt_tokens": 65263,
+      "completion_tokens": 256,
+      "total_tokens": 65519,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 510
+  },
+  {
+    "target": 131072,
+    "rep": 0,
+    "wall_s": 185.739,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 130472,
+      "prompt_ms": 176059.3,
+      "prompt_per_token_ms": 1.349,
+      "prompt_per_second": 741.1,
+      "predicted_n": 256,
+      "predicted_ms": 9595.4,
+      "predicted_per_token_ms": 37.482,
+      "predicted_per_second": 26.7,
+      "draft_n": 184,
+      "draft_n_accepted": 136
+    },
+    "usage": {
+      "prompt_tokens": 130472,
+      "completion_tokens": 256,
+      "total_tokens": 130728,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 605
+  },
+  {
+    "target": 8192,
+    "rep": 1,
+    "wall_s": 37.369,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 8207,
+      "prompt_ms": 22121.2,
+      "prompt_per_token_ms": 2.695,
+      "prompt_per_second": 371.0,
+      "predicted_n": 256,
+      "predicted_ms": 15235.9,
+      "predicted_per_token_ms": 59.515,
+      "predicted_per_second": 16.8,
+      "draft_n": 183,
+      "draft_n_accepted": 118
+    },
+    "usage": {
+      "prompt_tokens": 8207,
+      "completion_tokens": 256,
+      "total_tokens": 8463,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content_chars": 603
+  }
+]
