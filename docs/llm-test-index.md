@@ -2,6 +2,10 @@
 
 Measured results, acceptance gates, and negative experiments. Start with the [master comparison](model-comparison.md) for numbers and the [live page](../strix-halo.html) for the reader-facing dashboard. **Historical recipes are not current service state.** Do not equate `llama-bench`, server decode, request wall time, and Hermes task outcomes.
 
+## [Project Maya 1.2.28 · Mistral 5 Nano Maya-M](maya-1228-mistral5-maya-m-20261218.md)
+
+Maya-M (`IQ3_S`, 45.9 GB + 3.3 GB vision, 131,072 ctx, MTP auto) cold sweep: **8.5k 1 179 prefill / 39.1 decode · 17.1k 1 193 / 41.8 · 34.1k 1 184 / 47.9 · 68.4k 1 148 / 46.9 · 125.0k 1 087 / 44.6 · 129.4k 1 083 / 39.7** tok/s (cache ≈ 0). ~6.4× prefill and ~1.6× decode over Maya-L on the same APU, within ~10–15 % of the Talus Qwen3.8 Flash-Next prefill. 130k target words → HTTP 400. Maya-L v1.2.28 unchanged (188 / 32 at 4.4k). Vendor AA claims (FrontierCode 28.2 vs 27.1) are not locally reproduced. [Evidence](../records/maya-1228-20261218/)
+
 ## [Project Maya 1.2.27 · DeepSeek V4.1 Flash 1214 and Mistral 5 Nano](maya-1227-1214-mistral5-20261218.md)
 
 DeepSeek 1214: baseline (`--vram-experts 0.8`) 444.9 → 659.7 tok/s prefill and 23.7–25.7 decode across 8.2k–130.5k; tuned (`0.95`, `DS4_YOCO_CONE=1`, `MAYA_DS4_PROMPT_SKIP=2`) 690.7 / 692.3 / 794.1 / 741.1 tok/s at 8.2k / 32.7k / 65.3k / 130.5k, decode 24–27, one repeat 371 under load average 13. Mistral 5 Nano Maya-L on `maya-nemochonk` (52.7 GiB, 12 s load): decode 24.2–27.5, prefill 166.9–193.4. [Records](../records/maya-1227-20261218/).

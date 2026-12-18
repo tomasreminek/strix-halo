@@ -73,6 +73,28 @@ Exact configuration behind the Talus winner:
 
 [Exact recipe, provenance and evidence](docs/qwen38-halogen.md) · [Unsloth A/B and Strata comparison](docs/strata-strix-halo.md) · [abliterated worker](docs/qwen38-halogen-abliterated.md) · [raw requests](records/benchmarks/unsloth-20261006/)
 
+### Mistral 5 Nano (`NemoChonk`) Maya-M — the big MoE for local coding
+
+**18 Dec 2026** · Project Maya `1.2.28` · Maya-M `IQ3_S` 45.9 GB + 3.3 GB vision · 131,072 ctx · MTP drafting · Strix Halo APU only (no dGPU)
+
+| Depth | Prefill tok/s | Decode tok/s |
+|---|---:|---:|
+| 8.5 k | 1 179 – 1 203 | 39 – 47 |
+| 17.1 k | 1 193 | 41.8 |
+| 34.1 k | 1 184 | 47.9 |
+| 68.4 k | 1 148 | 46.9 |
+| 125.0 k | 1 087 | 44.6 |
+| 129.4 k | 1 083 | 39.7 |
+
+Prefill is flat across the window (0.83–0.85 ms/token up to 125 k, 0.92 ms/token at 129 k); decode 39–48 tok/s
+depending on MTP acceptance. **Within ~10–15 % of the Talus Qwen3.8 Flash-Next prefill** (1 058–1 385) and a little
+below it in decode (42–61), while the model card's Artificial Analysis numbers claim stronger coding quality
+(FrontierCode 2.0 **28.2** vs 27.1, Terminal-Bench 4.1 **32.8** vs 24.2, AA Index **35.7** vs 28.2) — the vendor's
+numbers, not reproduced here. Maya-L on the same box prefills only 176–188 tok/s (Maya-M is ~6.4× faster);
+DeepSeek 1214 Maya-XS stays at 690–794 / 24–27.
+
+[Full sweep, config and evidence](docs/maya-1228-mistral5-maya-m-20261218.md) · [records](records/maya-1228-20261218/)
+
 ### DeepSeek V4.1 Flash 1017 — best measured
 
 A 671B-class MoE at **24 tok/s decode and 1.2–1.3k tok/s prefill on a single Strix Halo**, from a **120.72 GB** IQ1_M backbone plus a **150.21 GiB** Engram taken from a *different* quantization.
@@ -106,6 +128,8 @@ Exact configuration:
 
 | Date tested | Model / tested configuration | Measured result or gate | Outcome and full test |
 |---|---|---|---|
+| **2026-12-18** | **Project Maya 1.2.28 · Mistral 5 Nano (`NemoChonk-Nano-95B-A7B-Preview`) Maya-M IQ3_S, 45.9 GB + 3.3 GB vision · MTP drafting auto · 131,072 ctx f16 KV** · `maya-nemochonk`, HIP `gfx1151` | Cold sweep: **8.5k 1 179 prefill / 39.1 decode · 17.1k 1 193 / 41.8 · 34.1k 1 184 / 47.9 · 68.4k 1 148 / 46.9 · 125.0k 1 087 / 44.6 · 129.4k 1 083 / 39.7** tok/s (cache ≈ 0); repeat 8.5k 1 203 / 47.3. 130k target words → HTTP 400 (~136k tokens) | **~6.4× prefill and ~1.6× decode over Maya-L on this APU**; within ~10–15 % of the Talus Flash-Next prefill, decode a little lower; vendor AA coding claims higher than Qwen3.8 Flash-Next. Not a local coding-agent evaluation. [Report](docs/maya-1228-mistral5-maya-m-20261218.md) · [Evidence](records/maya-1228-20261218/) |
+| **2026-12-18** | **Project Maya 1.2.28 · Mistral 5 Nano Maya-L MXFP4 — regression check** | 4.4k 188 prefill / 32.2 decode · 17.3k 176 / 27.4 · tiny 38 / 26.0 | Unchanged vs v1.2.27 (193 / 25, 180 / 28); Maya-L stays slow on this APU — use Maya-M. [Report](docs/maya-1228-mistral5-maya-m-20261218.md) |
 | **2026-12-18** | **Project Maya 1.2.27 · DeepSeek V4.1 Flash 1214 Maya-XS** · `maya-ds4`, HIP `gfx1151`, 131,072 ctx, `--vram-experts 0.95 --reserve-mib 512 --prefill-chunk 4096`, env `DS4_YOCO_CONE=1` + `MAYA_DS4_PROMPT_SKIP=2` | Tuned sweep: **8.2k 690.7 prefill / 26.4 decode · 16.4k 622.3 / 15.0 · 32.7k 692.3 / 25.4 · 65.3k 794.1 / 25.7 · 130.5k 741.1 / 26.7** tok/s (0 reused tokens). Baseline at `--vram-experts 0.8`: 444.9–659.7 prefill, 23.7–25.7 decode; tuning ladder (0.88 → 0.95, cone, skip 2, chunk 8192) in the report | +55 % prefill at 8k, +24 % at 32k over baseline; decode flat and unchanged by any knob. One repeat dipped to 371 tok/s / 16.8 at load average 13. `PROMPT_SKIP=2` and the cone shift answers slightly (opt-in). [Report](docs/maya-1227-1214-mistral5-20261218.md) · [Evidence](records/maya-1227-20261218/) |
 | **2026-12-18** | **Project Maya 1.2.27 · Mistral 5 Nano (`NemoChonk-Nano-95B-A7B-Preview`) Maya-L MXFP4 + BF16 + MTP, 3.34 GB vision** · `maya-nemochonk`, HIP `gfx1151`, 65,536 ctx f16 KV, `--drafting auto` | **2.2k 193.4 prefill / 25.4 decode · 8.5k 180.2 / 27.5 · 34.2k 166.9 / 24.2** tok/s; warm reruns 191.3 / 27.1 and 178.3 / 27.0. Load 12.3 s, 52.7 GiB layer split on the iGPU (UMA direct-read), expert cache 100 % hit | Decode on par with 1214, prefill ~3.4× slower → a 34k prompt needs ~205 s before the first token. [Report](docs/maya-1227-1214-mistral5-20261218.md) · [Evidence](records/maya-1227-20261218/) |
 | 2026-12-14 | Qwen4-35B-A3B Ciru MASTERCLASS v6.1 · Loom `0.3.0+ciru.1` · DFlash2 | **197.78** code · **93.07** prose · **212.20** JSON tok/s | 9/9 finished with thinking off at 4,096. [Full report](docs/qwen4-ciru-masterclass-loom-20261214.md) · [Evidence](records/ciru-masterclass-20261214/) |
@@ -148,6 +172,7 @@ These methods are **not interchangeable**: `llama-bench` pp/tg, server output de
 
 Newest first. Every report states its own method, quantization and what it does **not** prove.
 
+- **2026-12-18** · [Project Maya 1.2.28 · Mistral 5 Nano Maya-M depth sweep](docs/maya-1228-mistral5-maya-m-20261218.md) — 1 083–1 203 prefill, 39–48 decode across 8.5k–129.4k; ~6.4× over Maya-L.
 - **2026-12-14** · [Qwen4-35B-A3B Ciru MASTERCLASS v6.1 on Loom](docs/qwen4-ciru-masterclass-loom-20261214.md) — completed answers, output budgets, long contexts and prefix reuse.
 
 - **2026-11-01** — [Gufo + DeepSeek V4.1 Flash 1017 IQ1_M](docs/gufo-deepseek-v41-iq1m-20261101.md) — full replication package: build, SHA256 fetch, Engram drop-in, depth sweep, two slots, negative results.
