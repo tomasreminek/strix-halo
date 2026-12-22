@@ -31,6 +31,17 @@ Four things that silently invalidate a measurement on this box:
 
 ## 2. Top configurations
 
+### DeepSeek V4.1 Flash 1214 HTR 1.55BPW — new pack, first measurement (22 Dec 2026)
+
+A **227.2 GB** 1.55 BPW pack of DeepSeek V4.1 Flash 1214 served by [HTR-Loom-Serve-DeepSeek](https://github.com/HawgAuto/HTR-Loom-Serve-DeepSeek) on the HRX/Loom runtime — not Project Maya, not llama.cpp. First run on this box, **1,048,576-token** context slot, one slot.
+
+| Input tokens | Prefill tok/s | | Prompt → completion | Decode tok/s (incl. prefill) |
+|---:|---:|---|---|---:|
+| 1,757 | **1,096** | | 53 → 400 | **30.4** |
+| 5,497 | **1,754** | | 53 → 400 | **26.5** |
+
+Both decode runs hit the 400-token cap inside `reasoning_content`; with an 80-token cap the answer body was empty. GTT **108.1 GiB / 128 GiB** after load. **This is a speed-only first pass:** no depth sweep, no concurrency (single slot), no quality gate. [Full report](docs/htr-1214-20261222.md)
+
 ### Qwen4-35B-A3B Ciru MASTERCLASS v6.1 — completed answers on Loom DFlash2
 
 **14 Dec 2026** · **197.78** code · **93.07** prose · **212.20** JSON tok/s. These are warm single-client medians including HTTP and prefill. All nine answers finished with thinking off and a 4,096-token cap. With the default template and 512 tokens, six of nine answers were empty. The long-context checks passed, but one of three shared-prefix probes missed. [Full report](docs/qwen4-ciru-masterclass-loom-20261214.md) · [Evidence](records/ciru-masterclass-20261214/)
@@ -95,44 +106,6 @@ DeepSeek 1214 Maya-XS stays at 690–794 / 24–27.
 
 [Full sweep, config and evidence](docs/maya-1228-mistral5-maya-m-20261218.md) · [records](records/maya-1228-20261218/)
 
-### DeepSeek V4.1 Flash 1017 — best measured
-
-A 671B-class MoE at **24 tok/s decode and 1.2–1.3k tok/s prefill on a single Strix Halo**, from a **120.72 GB** IQ1_M backbone plus a **150.21 GiB** Engram taken from a *different* quantization.
-
-| Depth | Prefill tok/s | Decode tok/s |
-|---|---:|---:|
-| 32,768 | 1264 / 1268 | 23.53 / 23.55 |
-| 65,536 | 1198 / 1216 | 23.34 / 23.39 |
-| 131,072 | 1142 / 1127 | 22.85 / 22.75 |
-
-Two repetitions per cell, ±2 %. **Context depth is nearly free** — 32k to a full 128k costs 10 % prefill and 3 % decode. Practically: ~1.6 s prefill for 2k tokens, ~8 s for 10k, ~115 s for 128k.
-
-Exact configuration:
-
-- Runtime `franzmoca/gufo` branch `feat/ds41` at `7f8d6430` **plus** the 4-file local patch that makes the Engram drop-in work: [`recipes/deepseek-v41/gufo-ds41-engram-dropin.patch`](recipes/deepseek-v41/gufo-ds41-engram-dropin.patch). HIP `gfx1151`, ROCm 7.14.1, experts streamed from SSD, every run in its own systemd scope.
-- Weights: 5 IQ1_M shards (**120.72 GB**, SHA256 pinned) with `DS41_ENGRAM_SHARDS` pointing the two Engram tables at Maya-S shard 6, which already carries them as `Q6_K`. Engram rows are global, not per-shard, so the stock 110.6 GB Engram shard is **never downloaded**.
-- Two request slots are a throughput win, not a latency trade: `gufo serve -j 2 -c 65536` gives **24.10 tok/s** at concurrency 1 and **18.88 tok/s per request / 26.16 tok/s aggregate (+36 %)** at concurrency 2, because expert weights are read once per batch (`plan=batched-w2`). One slot for chat, one for a coding worker.
-- Prefix cache is the second big lever: TTFT **1.3 ms** on a repeat prompt versus 946 ms cold.
-- Prompt lookup is the third: **20.16 tok/s** on novel generation versus **66.32 tok/s** on copy/edit of the prompt (3.3×). Both numbers describe the same model — quote them together.
-- **Thinking on does not slow decode, it lengthens it** — **18.72 tok/s** with reasoning versus **17.53** without, but the first answer token arrives after 3.2 s (trivial) / 3.4 s (word problem) / **19.2 s** (code) instead of 0.3 s. Reasoning length is self-selected: 43, 49 and 442 tokens on those same three tasks. Tool calling works on this endpoint (`finish_reason: tool_calls`, 22.18 tok/s), so both slots can back an agent harness.
-
-**Assessment: research runtime, not production.** The quality gate passes **3 of 3** fixtures: arithmetic (391), code (`s[::-1]`) and Czech geography (`Paříž`). The earlier **2 of 3** was a harness artefact, not a weight problem: the gate ran with `--think off`, and V4.1 Flash is a **reasoning model**. `reasoning_effort: none` reproduces the old "Ne" answer, the default answers `Paříž`, and the fixed gate now passes **3 of 3 in 70 s** (evidence in `records/`). Treat it as a fast worker under supervision because the routed experts sit at IQ1_S / IQ1_M / IQ2_XXS — not because a one-word question defeats it. Three paths are closed with evidence: resident weights need **114.00 GiB against 102.21 GiB available**, `--draft-tokens` requires the DFlash2 policy (DSpark `.bin` will not load), and the Maya-S backbone hits a missing `IQ3_S` expert kernel.
-
-[Full replication report, configs and negative results](docs/gufo-deepseek-v41-iq1m-20261101.md) · [patch and scripts](recipes/deepseek-v41/) · [frozen CSVs, logs and manifest](records/benchmarks/gufo-iq1m-20261101/)
-
-**Larger alternative pack:** Project Maya `v1.1.26` on Maya-S (`339.5 GB`) prefills **2.2–2.6× faster** than Maya-XS but decodes slower (15.31 vs 17.0 tok/s at 121k) — a split result, not a clean win. [Report](docs/maya-v1126-20261024.md) · [evidence](records/benchmarks/maya-20261024/)
-
-### DeepSeek V4.1 Flash 1214 HTR 1.55BPW — new pack, first measurement (22 Dec 2026)
-
-A **227.2 GB** 1.55 BPW pack of DeepSeek V4.1 Flash 1214 served by [HTR-Loom-Serve-DeepSeek](https://github.com/HawgAuto/HTR-Loom-Serve-DeepSeek) on the HRX/Loom runtime — not Project Maya, not llama.cpp. First run on this box, **1,048,576-token** context slot, one slot.
-
-| Input tokens | Prefill tok/s | | Prompt → completion | Decode tok/s (incl. prefill) |
-|---:|---:|---|---|---:|
-| 1,757 | **1,096** | | 53 → 400 | **30.4** |
-| 5,497 | **1,754** | | 53 → 400 | **26.5** |
-
-Both decode runs hit the 400-token cap inside `reasoning_content`; with an 80-token cap the answer body was empty. GTT **108.1 GiB / 128 GiB** after load. **This is a speed-only first pass:** no depth sweep, no concurrency (single slot), no quality gate. [Full report](docs/htr-1214-20261222.md)
-
 ## 3. All LLM tests · results and evidence
 
 **Historical Orca measurement (weights removed locally on 2026-10-06): OrcaRouter Qwen3.8 Flash-Next Uncensored IQ3_XXS, Strata server v0.1.40.1 / stock v0.1.40 HIP engine, gfx1151 fast mode, prefill 16384, MTP4 with an 8192-token draft attention window.** Verified real 64k/128k context fixtures and bounded lifecycle; **not yet qualified as the long-term game-coding worker**. Fast mode changes numerics. Historical Halogen results use different weights/quantization and are not a current matched A/B. At the latest runtime readback, Strata and Halogen were stopped; no chat routing or permanent worker replacement was made. Dates below are test dates, not release dates.
@@ -169,16 +142,6 @@ Both decode runs hit the 400-token cap inside `reasoning_content`; with an 80-to
 | 2026-09-17 | DeepSeek V4.1 Flash Q2, SSD-streamed ds4 ROCm | 7.12 HTTP completion tok/s incl. reasoning (not native decode); 128k inconclusive; no replicated speedup | Mobile game rejected; [single-host report](docs/deepseek-v41-single-strix-halo.md) · [overnight](docs/deepseek-v41-night-20260917.md) · [second pass](docs/deepseek-v41-speed2-20260917.md) |
 
 These methods are **not interchangeable**: `llama-bench` pp/tg, server output decode, request wall time, loader compatibility and Hermes acceptance are distinct gates. [Complete report/evidence index](docs/llm-test-index.md) · [master comparison](docs/model-comparison.md).
-
-### Do not mix tables
-
-- Flash-Next **30 t/s** is a **different model** from 27B (~14–20 t/s) and from GLM (~14.6 t/s).
-- PR #28136 `on-direct` is a **cold-prefill SSD-read** delta on AP-IQ4 (+10.7% here), not a decode winner and not the DGX Spark 2–3× claim.
-- julianmb/haloq38flash **56 t/s** is Flash-Next **MTP @ 8k**, not GLM. At 128k they report 19–27 t/s — slower than 30 t/s here without MTP.
-- GLM **Vulkan 8.57 t/s** is not the Hilbert ceiling. Same GGUF on **ROCm gfx1151** is **14.63 t/s**.
-- DeepSeek V4.1 **24 t/s (gufo, IQ1_M, 2026-11-01)** is a different runtime and a different quantization from the **7.12 t/s `ds4` Q2** rows of 2026-09-17. Do not put them in one table, and do not read 24 t/s as an improvement of `ds4`.
-- The DeepSeek **bench** number (20.16 t/s novel generation) and the **prompt-lookup** number (66.32 t/s on copy/edit) are the same model in two workloads. Quoting only one of them misrepresents it either way.
-- **Nex N2.5 Mini** (HaloFPX Vulkan, 2026-09-09): llama-bench tg64 **81.6 t/s** / pp512 **650**. Quality **reject** (Czech/EN garbage; thinking-on = 0 content). Not a winner. [docs/nex-n25-mini.md](docs/nex-n25-mini.md). Do not mix into Flash 30 t/s.
 
 ## 4. All docs (dated)
 
