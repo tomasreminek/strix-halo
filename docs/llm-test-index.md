@@ -10,9 +10,9 @@ Maya-M (`IQ3_S`, 45.9 GB + 3.3 GB vision, 131,072 ctx, MTP auto) cold sweep: **8
 
 DeepSeek 1214: baseline (`--vram-experts 0.8`) 444.9 → 659.7 tok/s prefill and 23.7–25.7 decode across 8.2k–130.5k; tuned (`0.95`, `DS4_YOCO_CONE=1`, `MAYA_DS4_PROMPT_SKIP=2`) 690.7 / 692.3 / 794.1 / 741.1 tok/s at 8.2k / 32.7k / 65.3k / 130.5k, decode 24–27, one repeat 371 under load average 13. Mistral 5 Nano Maya-L on `maya-nemochonk` (52.7 GiB, 12 s load): decode 24.2–27.5, prefill 166.9–193.4. [Records](../records/maya-1227-20261218/).
 
-## [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.55BPW, 22 Dec](htr-1214-20261222.md)
+## [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.65BPW, 24 Dec](htr-1214-165-20261224.md)
 
-First run of the 227.2 GB HTR 1.55 BPW pack on HRX/Loom: prefill **1,096 tok/s @1.8k · 1,754 tok/s @5.5k**, decode **26.5–30.4 tok/s**, 1,048,576 ctx, single slot. Speed only — no depth sweep, concurrency or quality gate.
+HTR-W1.1 1.65 BPW pack on HRX/Loom (HTR-Loom-Serve-DeepSeek `f5534b5` + loom-compat patch): prefill **1,043 tok/s @1.8k · 1,736 tok/s @5.5k · 1,600 tok/s @47.7k**, decode **29.4–34.8 tok/s**, 1,048,576 ctx, 123/124 GB RAM, cold start ~10.5 min. Speed-only, single slot.
 
 ## Current pair and Flash-Next
 
