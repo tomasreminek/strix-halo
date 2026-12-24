@@ -7,6 +7,8 @@ DGX Spark CUDA numbers and "128 GB recipe" claims are **not** copied in as resul
 Where things live: **[`docs/`](docs/)** full reports · **[`records/`](records/)** frozen CSVs, logs and raw evidence ·
 **[`recipes/`](recipes/)** scripts and patches that reproduce a run · **[`strix-halo.html`](strix-halo.html)** dashboard.
 
+**24 Dec 2026 · [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.65BPW](docs/htr-1214-165-20261224.md)** — the newer HTR-W1.1 1.65 BPW pack on HTR-Loom-Serve `f5534b5`: prefill **1,043 tok/s @1.8k · 1,736 tok/s @5.5k · 1,600 tok/s @47.7k**, decode **29.4–34.8 tok/s**, 1,048,576-token slot, Engram + DSpark-5 on, 115 GB pack (Engram hard-linked from 1.55).
+
 **22 Dec 2026 · [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.55BPW](docs/htr-1214-20261222.md)** — first run of the 227.2 GB HTR 1.55 BPW pack on the HRX/Loom runtime: prefill **1,096 tok/s @1.8k · 1,754 tok/s @5.5k**, decode **26.5–30.4 tok/s**, 1,048,576-token slot, 108.1 GiB GTT. Single slot, two decode runs.
 
 **18 Dec 2026 · [Project Maya 1.2.27 · DeepSeek 1214 and Mistral 5 Nano](docs/maya-1227-1214-mistral5-20261218.md)** — DeepSeek 1214 after tuning (`--vram-experts 0.95`, `DS4_YOCO_CONE=1`, `MAYA_DS4_PROMPT_SKIP=2`): prefill 690.7 → 794.1 tok/s from 8.2k to 65k prompt tokens (baseline 0.8: 444.9 → 659.7), decode 24–27 tok/s. Mistral 5 Nano Maya-L (`maya-nemochonk`, 52.7 GiB on the iGPU): decode 24.2–27.5 tok/s (on par), prefill 166.9–193.4 tok/s (~3.4× slower).
@@ -112,6 +114,7 @@ DeepSeek 1214 Maya-XS stays at 690–794 / 24–27.
 
 | Date tested | Model / tested configuration | Measured result or gate | Outcome and full test |
 |---|---|---|---|
+| **2026-12-24** | **HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.65BPW** · HTR-Loom-Serve-DeepSeek `f5534b5` (+ loom-compat patch), HRX/Loom `ca2bea57`, `gfx1151`, 1,048,576 ctx, `--max-seqs 1`, DSpark-5, `--think-budget 1024`, 115 GB pack + Engram SSD (hard-linked) | Prefill **1,043 tok/s @1.8k · 1,736 @5.5k · 1,600 @47.7k**; decode **29.4–34.8 tok/s**; 123/124 GB RAM; cold start ~10.5 min | Fits and works; replaces 1.55 (deleted after switch). [Report](docs/htr-1214-165-20261224.md) |
 | **2026-12-22** | **HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.55BPW** · HTR-Loom-Serve-DeepSeek `797381e`, HRX/Loom `libhrx` (`ca2bea57`), `gfx1151`, 1,048,576 ctx, `--max-seqs 1`, DSpark-5, 227.2 GB pack + Engram SSD | Prefill **1,096 tok/s @1.8k · 1,754 @5.5k** (max_tokens=1); decode **30.4 / 26.5 tok/s** over 400-token completions (cap hit in reasoning) | **Speed-only first pass** — no depth sweep, no concurrency, no quality gate. [Full report](docs/htr-1214-20261222.md) |
 | **2026-12-18** | **Project Maya 1.2.28 · Mistral 5 Nano (`NemoChonk-Nano-95B-A7B-Preview`) Maya-M IQ3_S, 45.9 GB + 3.3 GB vision · MTP drafting auto · 131,072 ctx f16 KV** · `maya-nemochonk`, HIP `gfx1151` | Cold sweep: **8.5k 1 179 prefill / 39.1 decode · 17.1k 1 193 / 41.8 · 34.1k 1 184 / 47.9 · 68.4k 1 148 / 46.9 · 125.0k 1 087 / 44.6 · 129.4k 1 083 / 39.7** tok/s (cache ≈ 0); repeat 8.5k 1 203 / 47.3. 130k target words → HTTP 400 (~136k tokens) | **~6.4× prefill and ~1.6× decode over Maya-L on this APU**; within ~10–15 % of the Talus Flash-Next prefill, decode a little lower; vendor AA coding claims higher than Qwen3.8 Flash-Next. Not a local coding-agent evaluation. [Report](docs/maya-1228-mistral5-maya-m-20261218.md) · [Evidence](records/maya-1228-20261218/) |
 | **2026-12-18** | **Project Maya 1.2.28 · Mistral 5 Nano Maya-L MXFP4 — regression check** | 4.4k 188 prefill / 32.2 decode · 17.3k 176 / 27.4 · tiny 38 / 26.0 | Unchanged vs v1.2.27 (193 / 25, 180 / 28); Maya-L stays slow on this APU — use Maya-M. [Report](docs/maya-1228-mistral5-maya-m-20261218.md) |
@@ -147,6 +150,7 @@ These methods are **not interchangeable**: `llama-bench` pp/tg, server output de
 
 Newest first. Every report states its own method, quantization and what it does **not** prove.
 
+- **2026-12-24** · [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.65BPW](docs/htr-1214-165-20261224.md) — newer HTR-W1.1 pack: 1 043–1 736 prefill (1 600 @47.7k), 29.4–34.8 decode, build flags, cold start, what it does not prove.
 - **2026-12-22** · [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.55BPW](docs/htr-1214-20261222.md) — first run of the HTR 1.55 BPW pack on HRX/Loom: 1 096–1 754 prefill, 26.5–30.4 decode, 1M slot, build patches, what it does not prove.
 - **2026-12-18** · [Project Maya 1.2.28 · Mistral 5 Nano Maya-M depth sweep](docs/maya-1228-mistral5-maya-m-20261218.md) — 1 083–1 203 prefill, 39–48 decode across 8.5k–129.4k; ~6.4× over Maya-L.
 - **2026-12-14** · [Qwen4-35B-A3B Ciru MASTERCLASS v6.1 on Loom](docs/qwen4-ciru-masterclass-loom-20261214.md) — completed answers, output budgets, long contexts and prefix reuse.
