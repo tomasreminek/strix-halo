@@ -149,6 +149,7 @@ These methods are **not interchangeable**: `llama-bench` pp/tg, server output de
 
 Newest first. Every report states its own method, quantization and what it does **not** prove.
 
+- **2026-12-30** · [pi-H3 1.5 (MiniMax H3 distilled, 4-step) — video+audio speed on Strix Halo](docs/pi-h3-1.5.md) — 10 s: 480p **10:25–10:51**, 720p **33:33**, 768p **41:10**, 1080p **2:33:01**; 15 s: 480p **24:26**, 720p **1:20:24**, 768p OOM, 1080p not run.
 - **2026-12-24** · [HTR-Loom-Serve · DeepSeek V4.1 Flash 1214 HTR 1.65BPW](docs/htr-1214-165-20261224.md) — newer HTR-W1.1 pack: 1 043–1 736 prefill (1 600 @47.7k), 29.4–34.8 decode, build flags, cold start, what it does not prove.
 - **2026-12-18** · [Project Maya 1.2.28 · Mistral 5 Nano Maya-M depth sweep](docs/maya-1228-mistral5-maya-m-20261218.md) — 1 083–1 203 prefill, 39–48 decode across 8.5k–129.4k; ~6.4× over Maya-L.
 - **2026-12-14** · [Qwen4-35B-A3B Ciru MASTERCLASS v6.1 on Loom](docs/qwen4-ciru-masterclass-loom-20261214.md) — completed answers, output budgets, long contexts and prefix reuse.
